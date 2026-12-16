@@ -3,7 +3,7 @@
   "displayName": "Tupã HTTP",
   "description": "Fast, local-first HTTP & API client for VS Code with collections, environments, scripting, assertions, and Git-friendly storage.",
   "version": "0.1.0",
-  "publisher": "tupa-http",
+  "publisher": "Ueslu",
   "icon": "media/icons/tupa-logo.png",
   "license": "MIT",
   "homepage": "https://github.com/WeslleyNasRocha/tupa-http#readme",
