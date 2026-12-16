@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "lib": ["ES2022"],
+    "types": ["node", "vscode", "bun"],
+    "noEmit": true
+  },
+  "include": [
+    "src/shared/**/*.ts",
+    "src/core/**/*.ts",
+    "src/extension/**/*.ts",
+    "test/**/*.ts",
+    "esbuild.config.ts",
+    "vite.config.ts"
+  ]
+}

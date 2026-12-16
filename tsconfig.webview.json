@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["react", "react-dom"],
+    "noEmit": true
+  },
+  "include": [
+    "src/shared/**/*.ts",
+    "src/webview/**/*.ts",
+    "src/webview/**/*.tsx"
+  ]
+}

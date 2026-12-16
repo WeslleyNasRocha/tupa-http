@@ -1,0 +1,12 @@
+# Packaged VS Code extensions
+*.vsix
+
+# Build & dependencies
+node_modules/
+dist/
+out/
+build/
+*.tsbuildinfo
+
+# OS
+.DS_Store

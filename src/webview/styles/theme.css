@@ -1,0 +1,79 @@
+:root {
+  --tupa-bg: var(--vscode-editor-background, #1e1e1e);
+  --tupa-surface: var(--vscode-sideBar-background, #252526);
+  --tupa-tabs-bg: var(--vscode-editorGroupHeader-tabsBackground, #252526);
+  --tupa-elevated: var(--vscode-editorWidget-background, #2d2d30);
+  --tupa-fg: var(--vscode-editor-foreground, #cccccc);
+  --tupa-muted: var(--vscode-descriptionForeground, #8b949e);
+  --tupa-border: var(--vscode-panel-border, rgba(128, 128, 128, 0.3));
+  --tupa-widget-border: var(--vscode-widget-border, rgba(128, 128, 128, 0.35));
+  --tupa-input-bg: var(--vscode-input-background, #3c3c3c);
+  --tupa-input-border: var(--vscode-input-border, rgba(128, 128, 128, 0.35));
+  --tupa-input-fg: var(--vscode-input-foreground, #cccccc);
+  --tupa-input-placeholder: var(--vscode-input-placeholderForeground, #888888);
+  --tupa-focus: var(--vscode-focusBorder, #007fd4);
+  --tupa-btn-bg: var(--vscode-button-background, #0e639c);
+  --tupa-btn-hover: var(--vscode-button-hoverBackground, #1177bb);
+  --tupa-btn-fg: var(--vscode-button-foreground, #ffffff);
+  --tupa-btn-sec-bg: var(--vscode-button-secondaryBackground, #3a3d41);
+  --tupa-btn-sec-hover: var(--vscode-button-secondaryHoverBackground, #45494e);
+  --tupa-btn-sec-fg: var(--vscode-button-secondaryForeground, #ffffff);
+  --tupa-hover-bg: var(--vscode-list-hoverBackground, rgba(128, 128, 128, 0.14));
+  --tupa-active-bg: var(--vscode-list-activeSelectionBackground, rgba(0, 127, 212, 0.25));
+  --tupa-badge-bg: var(--vscode-badge-background, #4d4d4d);
+  --tupa-badge-fg: var(--vscode-badge-foreground, #ffffff);
+  --tupa-success: var(--vscode-testing-iconPassed, var(--vscode-charts-green, #3fb950));
+  --tupa-error: var(--vscode-testing-iconFailed, var(--vscode-editorError-foreground, #f85149));
+  --tupa-warning: var(--vscode-editorWarning-foreground, var(--vscode-charts-orange, #d29922));
+  --tupa-info: var(--vscode-charts-blue, var(--vscode-textLink-foreground, #58a6ff));
+  --tupa-link: var(--vscode-textLink-foreground, #3794ff);
+  --tupa-font-ui: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  --tupa-font-code: var(--vscode-editor-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+  --tupa-font-code-size: var(--vscode-editor-font-size, 13px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--tupa-bg);
+  color: var(--tupa-fg);
+  font-family: var(--tupa-font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--tupa-input-fg);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 1px solid var(--tupa-focus);
+  outline-offset: -1px;
+}
+
+/* High Contrast support */
+body.vscode-high-contrast,
+body.vscode-high-contrast-light {
+  --tupa-border: var(--vscode-contrastBorder, #6fc3df);
+  --tupa-input-border: var(--vscode-contrastBorder, #6fc3df);
+}

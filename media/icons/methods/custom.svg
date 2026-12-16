@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 16" width="32" height="16">
+  <rect x="0.5" y="1.5" width="31" height="13" rx="3" fill="#79c0ff" fill-opacity="0.18" stroke="#79c0ff" stroke-width="1"/>
+  <text x="16" y="11" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" font-weight="700" fill="#79c0ff">HTTP</text>
+</svg>

@@ -1,0 +1,1037 @@
+{
+  "name": "tupa-http",
+  "displayName": "Tupã HTTP",
+  "description": "Fast, local-first HTTP & API client for VS Code with collections, environments, scripting, assertions, and Git-friendly storage.",
+  "version": "0.1.0",
+  "publisher": "tupa-http",
+  "icon": "media/icons/tupa-logo.png",
+  "license": "MIT",
+  "homepage": "https://github.com/WeslleyNasRocha/tupa-http#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WeslleyNasRocha/tupa-http.git"
+  },
+  "bugs": {
+    "url": "https://github.com/WeslleyNasRocha/tupa-http/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Testing",
+    "Other",
+    "Snippets"
+  ],
+  "keywords": [
+    "http",
+    "rest",
+    "api",
+    "client",
+    "testing",
+    "local-first",
+    "tupa"
+  ],
+  "main": "./dist/extension.js",
+  "bin": {
+    "tupa": "./dist/cli.js"
+  },
+  "activationEvents": [],
+  "scripts": {
+    "build:ext": "bun run esbuild.config.ts",
+    "build:cli": "bun run esbuild.config.ts --cli",
+    "build:webview": "bunx vite build",
+    "build": "bun run build:ext && bun run build:webview",
+    "vscode:prepublish": "bun run build",
+    "package:vsix": "npx --yes @vscode/vsce package --no-dependencies",
+    "watch": "bun run esbuild.config.ts --watch",
+    "typecheck": "bunx tsc -p tsconfig.extension.json --noEmit && bunx tsc -p tsconfig.webview.json --noEmit",
+    "test": "bun test"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "tupa-http",
+          "title": "Tupã HTTP",
+          "icon": "media/icons/tupa-activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "tupa-http": [
+        {
+          "id": "tupa-http.collections",
+          "name": "Collections",
+          "type": "tree"
+        },
+        {
+          "id": "tupa-http.environments",
+          "name": "Environments",
+          "type": "tree"
+        },
+        {
+          "id": "tupa-http.history",
+          "name": "History",
+          "type": "tree"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "tupa-http.newRequest",
+        "title": "New Request",
+        "category": "Tupã HTTP",
+        "icon": "$(add)"
+      },
+      {
+        "command": "tupa-http.newRequestInContainer",
+        "title": "New Request Here",
+        "category": "Tupã HTTP",
+        "icon": "$(add)"
+      },
+      {
+        "command": "tupa-http.openRequest",
+        "title": "Open Request",
+        "category": "Tupã HTTP"
+      },
+      {
+        "command": "tupa-http.openRequestInNewTab",
+        "title": "Open Request in New Tab",
+        "category": "Tupã HTTP",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "tupa-http.runRequest",
+        "title": "Run Request",
+        "category": "Tupã HTTP",
+        "icon": "$(play)"
+      },
+      {
+        "command": "tupa-http.runLastRequest",
+        "title": "Run Last Request",
+        "category": "Tupã HTTP",
+        "icon": "$(debug-rerun)"
+      },
+      {
+        "command": "tupa-http.newCollection",
+        "title": "New Collection",
+        "category": "Tupã HTTP",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "tupa-http.newFolder",
+        "title": "New Folder",
+        "category": "Tupã HTTP",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "tupa-http.openCollectionSettings",
+        "title": "Open Settings",
+        "category": "Tupã HTTP",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "tupa-http.runCollection",
+        "title": "Run Collection",
+        "category": "Tupã HTTP",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "tupa-http.runFolder",
+        "title": "Run Folder",
+        "category": "Tupã HTTP",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "tupa-http.runAllCollections",
+        "title": "Run All Collections",
+        "category": "Tupã HTTP",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "tupa-http.openCookieManager",
+        "title": "Open Cookie Manager",
+        "category": "Tupã HTTP",
+        "icon": "$(database)"
+      },
+      {
+        "command": "tupa-http.renameItem",
+        "title": "Rename",
+        "category": "Tupã HTTP",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "tupa-http.duplicateItem",
+        "title": "Duplicate",
+        "category": "Tupã HTTP",
+        "icon": "$(files)"
+      },
+      {
+        "command": "tupa-http.deleteItem",
+        "title": "Delete",
+        "category": "Tupã HTTP",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "tupa-http.filterCollections",
+        "title": "Filter Collections",
+        "category": "Tupã HTTP",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "tupa-http.resetSortOrder",
+        "title": "Reset Collection Sort Numbers",
+        "category": "Tupã HTTP"
+      },
+      {
+        "command": "tupa-http.newEnvironment",
+        "title": "New Environment",
+        "category": "Tupã HTTP",
+        "icon": "$(add)"
+      },
+      {
+        "command": "tupa-http.openEnvironment",
+        "title": "Edit Environment",
+        "category": "Tupã HTTP"
+      },
+      {
+        "command": "tupa-http.changeEnvironment",
+        "title": "Change Active Environment",
+        "category": "Tupã HTTP",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "tupa-http.setActiveEnvironment",
+        "title": "Set as Active Environment",
+        "category": "Tupã HTTP",
+        "icon": "$(check)"
+      },
+      {
+        "command": "tupa-http.deactivateEnvironment",
+        "title": "Deactivate Environment",
+        "category": "Tupã HTTP",
+        "icon": "$(close)"
+      },
+      {
+        "command": "tupa-http.saveHistoryToCollection",
+        "title": "Save to Collection...",
+        "category": "Tupã HTTP",
+        "icon": "$(save-as)"
+      },
+      {
+        "command": "tupa-http.filterHistory",
+        "title": "Filter History",
+        "category": "Tupã HTTP",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "tupa-http.clearHistory",
+        "title": "Clear All History",
+        "category": "Tupã HTTP",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "tupa-http.reloadData",
+        "title": "Reload Data from Disk",
+        "category": "Tupã HTTP",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "tupa-http.openSettings",
+        "title": "Open Tupã HTTP Settings",
+        "category": "Tupã HTTP",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "tupa-http.showLogs",
+        "title": "Show Output Logs",
+        "category": "Tupã HTTP",
+        "icon": "$(output)"
+      },
+      {
+        "command": "tupa-http.copyAsCurl",
+        "title": "Copy as cURL",
+        "category": "Tupã HTTP",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "tupa-http.importCurl",
+        "title": "Import cURL",
+        "category": "Tupã HTTP",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "tupa-http.importCollection",
+        "title": "Import Collection...",
+        "category": "Tupã HTTP",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "tupa-http.importEnvironment",
+        "title": "Import Environment...",
+        "category": "Tupã HTTP",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "tupa-http.importFromUrl",
+        "title": "Import from URL (OpenAPI/Swagger)...",
+        "category": "Tupã HTTP",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "tupa-http.resyncOpenApi",
+        "title": "Re-Sync from OpenAPI URL",
+        "category": "Tupã HTTP",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "tupa-http.exportCollection",
+        "title": "Export Collection...",
+        "category": "Tupã HTTP",
+        "icon": "$(export)"
+      },
+      {
+        "command": "tupa-http.exportEnvironment",
+        "title": "Export Environment...",
+        "category": "Tupã HTTP",
+        "icon": "$(export)"
+      },
+      {
+        "command": "tupa-http.linkEnvFile",
+        "title": "Link .env File",
+        "category": "Tupã HTTP",
+        "icon": "$(file-symlink-file)"
+      },
+      {
+        "command": "tupa-http.selectWorkspaceFolder",
+        "title": "Select Multi-Root Workspace Folder",
+        "category": "Tupã HTTP",
+        "icon": "$(root-folder)"
+      },
+      {
+        "command": "tupa-http.dnsTest",
+        "title": "Run DNS Test",
+        "category": "Tupã HTTP"
+      },
+      {
+        "command": "tupa-http.showDebugInfo",
+        "title": "Show Debug Info",
+        "category": "Tupã HTTP"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "tupa-http.newRequest",
+          "when": "view == tupa-http.collections",
+          "group": "navigation@1"
+        },
+        {
+          "command": "tupa-http.newCollection",
+          "when": "view == tupa-http.collections",
+          "group": "navigation@2"
+        },
+        {
+          "command": "tupa-http.filterCollections",
+          "when": "view == tupa-http.collections",
+          "group": "navigation@3"
+        },
+        {
+          "command": "tupa-http.reloadData",
+          "when": "view == tupa-http.collections",
+          "group": "navigation@4"
+        },
+        {
+          "command": "tupa-http.importCollection",
+          "when": "view == tupa-http.collections",
+          "group": "overflow@1"
+        },
+        {
+          "command": "tupa-http.importFromUrl",
+          "when": "view == tupa-http.collections",
+          "group": "overflow@2"
+        },
+        {
+          "command": "tupa-http.importCurl",
+          "when": "view == tupa-http.collections",
+          "group": "overflow@3"
+        },
+        {
+          "command": "tupa-http.runAllCollections",
+          "when": "view == tupa-http.collections",
+          "group": "overflow@4"
+        },
+        {
+          "command": "tupa-http.openCookieManager",
+          "when": "view == tupa-http.collections",
+          "group": "overflow@5"
+        },
+        {
+          "command": "tupa-http.resetSortOrder",
+          "when": "view == tupa-http.collections",
+          "group": "overflow@6"
+        },
+        {
+          "command": "tupa-http.selectWorkspaceFolder",
+          "when": "view == tupa-http.collections",
+          "group": "overflow@7"
+        },
+        {
+          "command": "tupa-http.openSettings",
+          "when": "view == tupa-http.collections",
+          "group": "overflow@8"
+        },
+        {
+          "command": "tupa-http.showLogs",
+          "when": "view == tupa-http.collections",
+          "group": "overflow@9"
+        },
+        {
+          "command": "tupa-http.dnsTest",
+          "when": "view == tupa-http.collections",
+          "group": "overflow@10"
+        },
+        {
+          "command": "tupa-http.showDebugInfo",
+          "when": "view == tupa-http.collections",
+          "group": "overflow@11"
+        },
+        {
+          "command": "tupa-http.newEnvironment",
+          "when": "view == tupa-http.environments",
+          "group": "navigation@1"
+        },
+        {
+          "command": "tupa-http.changeEnvironment",
+          "when": "view == tupa-http.environments",
+          "group": "navigation@2"
+        },
+        {
+          "command": "tupa-http.importEnvironment",
+          "when": "view == tupa-http.environments",
+          "group": "overflow@1"
+        },
+        {
+          "command": "tupa-http.linkEnvFile",
+          "when": "view == tupa-http.environments",
+          "group": "overflow@2"
+        },
+        {
+          "command": "tupa-http.filterHistory",
+          "when": "view == tupa-http.history",
+          "group": "navigation@1"
+        },
+        {
+          "command": "tupa-http.clearHistory",
+          "when": "view == tupa-http.history",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "tupa-http.newRequestInContainer",
+          "when": "view == tupa-http.collections && (viewItem =~ /^collection/ || viewItem == folder)",
+          "group": "inline@1"
+        },
+        {
+          "command": "tupa-http.runCollection",
+          "when": "view == tupa-http.collections && viewItem =~ /^collection/",
+          "group": "inline@2"
+        },
+        {
+          "command": "tupa-http.runFolder",
+          "when": "view == tupa-http.collections && viewItem == folder",
+          "group": "inline@2"
+        },
+        {
+          "command": "tupa-http.newRequestInContainer",
+          "when": "view == tupa-http.collections && (viewItem =~ /^collection/ || viewItem == folder)",
+          "group": "1_create@1"
+        },
+        {
+          "command": "tupa-http.newFolder",
+          "when": "view == tupa-http.collections && (viewItem =~ /^collection/ || viewItem == folder)",
+          "group": "1_create@2"
+        },
+        {
+          "command": "tupa-http.runCollection",
+          "when": "view == tupa-http.collections && viewItem =~ /^collection/",
+          "group": "2_config@1"
+        },
+        {
+          "command": "tupa-http.runFolder",
+          "when": "view == tupa-http.collections && viewItem == folder",
+          "group": "2_config@1"
+        },
+        {
+          "command": "tupa-http.openCollectionSettings",
+          "when": "view == tupa-http.collections && (viewItem =~ /^collection/ || viewItem == folder)",
+          "group": "2_config@2"
+        },
+        {
+          "command": "tupa-http.duplicateItem",
+          "when": "view == tupa-http.collections && (viewItem =~ /^collection/ || viewItem == folder)",
+          "group": "3_modify@1"
+        },
+        {
+          "command": "tupa-http.renameItem",
+          "when": "view == tupa-http.collections && (viewItem =~ /^collection/ || viewItem == folder)",
+          "group": "3_modify@2"
+        },
+        {
+          "command": "tupa-http.exportCollection",
+          "when": "view == tupa-http.collections && viewItem =~ /^collection/",
+          "group": "4_interop@1"
+        },
+        {
+          "command": "tupa-http.resyncOpenApi",
+          "when": "view == tupa-http.collections && viewItem == collection.openapi",
+          "group": "4_interop@2"
+        },
+        {
+          "command": "tupa-http.deleteItem",
+          "when": "view == tupa-http.collections && (viewItem =~ /^collection/ || viewItem == folder)",
+          "group": "9_danger@1"
+        },
+        {
+          "command": "tupa-http.runRequest",
+          "when": "view == tupa-http.collections && viewItem == request",
+          "group": "inline@1"
+        },
+        {
+          "command": "tupa-http.openRequestInNewTab",
+          "when": "view == tupa-http.collections && viewItem == request",
+          "group": "inline@2"
+        },
+        {
+          "command": "tupa-http.openRequest",
+          "when": "view == tupa-http.collections && viewItem == request",
+          "group": "1_open@1"
+        },
+        {
+          "command": "tupa-http.openRequestInNewTab",
+          "when": "view == tupa-http.collections && viewItem == request",
+          "group": "1_open@2"
+        },
+        {
+          "command": "tupa-http.runRequest",
+          "when": "view == tupa-http.collections && viewItem == request",
+          "group": "1_open@3"
+        },
+        {
+          "command": "tupa-http.copyAsCurl",
+          "when": "view == tupa-http.collections && viewItem == request",
+          "group": "2_copy@1"
+        },
+        {
+          "command": "tupa-http.duplicateItem",
+          "when": "view == tupa-http.collections && viewItem == request",
+          "group": "3_modify@1"
+        },
+        {
+          "command": "tupa-http.renameItem",
+          "when": "view == tupa-http.collections && viewItem == request",
+          "group": "3_modify@2"
+        },
+        {
+          "command": "tupa-http.deleteItem",
+          "when": "view == tupa-http.collections && viewItem == request",
+          "group": "9_danger@1"
+        },
+        {
+          "command": "tupa-http.setActiveEnvironment",
+          "when": "view == tupa-http.environments && viewItem == environment.named",
+          "group": "inline@1"
+        },
+        {
+          "command": "tupa-http.deactivateEnvironment",
+          "when": "view == tupa-http.environments && viewItem == environment.named.active",
+          "group": "inline@1"
+        },
+        {
+          "command": "tupa-http.openEnvironment",
+          "when": "view == tupa-http.environments && (viewItem == environment.named || viewItem == environment.named.active || viewItem == environment.global || viewItem == environment.local)",
+          "group": "1_open@1"
+        },
+        {
+          "command": "tupa-http.setActiveEnvironment",
+          "when": "view == tupa-http.environments && viewItem == environment.named",
+          "group": "2_active@1"
+        },
+        {
+          "command": "tupa-http.deactivateEnvironment",
+          "when": "view == tupa-http.environments && viewItem == environment.named.active",
+          "group": "2_active@1"
+        },
+        {
+          "command": "tupa-http.linkEnvFile",
+          "when": "view == tupa-http.environments && (viewItem == environment.named || viewItem == environment.named.active || viewItem == environment.global || viewItem == environment.local)",
+          "group": "3_interop@1"
+        },
+        {
+          "command": "tupa-http.exportEnvironment",
+          "when": "view == tupa-http.environments && (viewItem == environment.named || viewItem == environment.named.active || viewItem == environment.global || viewItem == environment.local)",
+          "group": "3_interop@2"
+        },
+        {
+          "command": "tupa-http.duplicateItem",
+          "when": "view == tupa-http.environments && (viewItem == environment.named || viewItem == environment.named.active)",
+          "group": "4_modify@1"
+        },
+        {
+          "command": "tupa-http.renameItem",
+          "when": "view == tupa-http.environments && (viewItem == environment.named || viewItem == environment.named.active)",
+          "group": "4_modify@2"
+        },
+        {
+          "command": "tupa-http.deleteItem",
+          "when": "view == tupa-http.environments && (viewItem == environment.named || viewItem == environment.named.active)",
+          "group": "9_danger@1"
+        },
+        {
+          "command": "tupa-http.saveHistoryToCollection",
+          "when": "view == tupa-http.history && viewItem == historyEntry",
+          "group": "inline@1"
+        },
+        {
+          "command": "tupa-http.openRequest",
+          "when": "view == tupa-http.history && viewItem == historyEntry",
+          "group": "1_open@1"
+        },
+        {
+          "command": "tupa-http.openRequestInNewTab",
+          "when": "view == tupa-http.history && viewItem == historyEntry",
+          "group": "1_open@2"
+        },
+        {
+          "command": "tupa-http.saveHistoryToCollection",
+          "when": "view == tupa-http.history && viewItem == historyEntry",
+          "group": "2_save@1"
+        },
+        {
+          "command": "tupa-http.copyAsCurl",
+          "when": "view == tupa-http.history && viewItem == historyEntry",
+          "group": "2_save@2"
+        },
+        {
+          "command": "tupa-http.duplicateItem",
+          "when": "view == tupa-http.history && viewItem == historyEntry",
+          "group": "3_modify@1"
+        },
+        {
+          "command": "tupa-http.deleteItem",
+          "when": "view == tupa-http.history && viewItem == historyEntry",
+          "group": "9_danger@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "tupa-http.newRequestInContainer",
+          "when": "false"
+        },
+        {
+          "command": "tupa-http.openRequest",
+          "when": "false"
+        },
+        {
+          "command": "tupa-http.openRequestInNewTab",
+          "when": "false"
+        },
+        {
+          "command": "tupa-http.renameItem",
+          "when": "false"
+        },
+        {
+          "command": "tupa-http.duplicateItem",
+          "when": "false"
+        },
+        {
+          "command": "tupa-http.deleteItem",
+          "when": "false"
+        },
+        {
+          "command": "tupa-http.setActiveEnvironment",
+          "when": "false"
+        },
+        {
+          "command": "tupa-http.deactivateEnvironment",
+          "when": "false"
+        },
+        {
+          "command": "tupa-http.saveHistoryToCollection",
+          "when": "false"
+        },
+        {
+          "command": "tupa-http.openCollectionSettings",
+          "when": "false"
+        },
+        {
+          "command": "tupa-http.openEnvironment",
+          "when": "false"
+        },
+        {
+          "command": "tupa-http.newFolder",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "workbench.view.extension.tupa-http",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r"
+      },
+      {
+        "command": "tupa-http.importCurl",
+        "key": "ctrl+u",
+        "mac": "cmd+u",
+        "when": "tupaHttp.activePanel == 'request' || tupaHttp.activePanel == 'environment'"
+      },
+      {
+        "command": "tupa-http.changeEnvironment",
+        "key": "ctrl+e",
+        "mac": "cmd+e",
+        "when": "tupaHttp.activePanel == 'request' || tupaHttp.activePanel == 'environment' || tupaHttp.activePanel == 'settings' || tupaHttp.activePanel == 'runner'"
+      }
+    ],
+    "configuration": {
+      "title": "Tupã HTTP",
+      "properties": {
+        "tupaHttp.defaultUrl": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Optional default URL pre-populated when creating a new ad-hoc request."
+        },
+        "tupaHttp.customMethods": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Comma-separated custom HTTP methods (e.g., SEARCH,PURGE,PROPFIND)."
+        },
+        "tupaHttp.defaultHeaders": {
+          "type": "array",
+          "default": [
+            {
+              "name": "Accept",
+              "value": "*/*"
+            },
+            {
+              "name": "User-Agent",
+              "value": "TupaHTTP/1.0"
+            }
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "value"
+            ]
+          },
+          "scope": "resource",
+          "description": "Default headers sent on every request unless disabled or overridden."
+        },
+        "tupaHttp.autoContentType": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Automatically attach Content-Type header matching the selected body format when not explicitly specified."
+        },
+        "tupaHttp.httpVersion": {
+          "type": "string",
+          "enum": [
+            "HTTP/1.1",
+            "HTTP/2"
+          ],
+          "default": "HTTP/1.1",
+          "scope": "resource",
+          "description": "Preferred HTTP protocol version."
+        },
+        "tupaHttp.followRedirects": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Automatically follow 3xx HTTP redirects (up to 10 hops)."
+        },
+        "tupaHttp.requestTimeoutMs": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "scope": "resource",
+          "description": "Default request timeout in milliseconds (0 = no timeout)."
+        },
+        "tupaHttp.saveRequestOnSend": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Automatically save dirty collection requests when clicking Send; when false, save only via Ctrl/Cmd+S."
+        },
+        "tupaHttp.autoRunImportedCurl": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Automatically execute requests immediately after cURL import."
+        },
+        "tupaHttp.restoreTabs": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Restore open Tupã HTTP request and editor panels when VS Code reloads."
+        },
+        "tupaHttp.saveTokenPerEnvironment": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Isolate cached OAuth 2.0 access/refresh tokens per active environment."
+        },
+        "tupaHttp.activeEnvironmentPersistence": {
+          "type": "string",
+          "enum": [
+            "workspaceState",
+            "file"
+          ],
+          "default": "workspaceState",
+          "scope": "resource",
+          "description": "Store active environment selection in VS Code local memory (workspaceState, Git-clean) or .tupa-http/tupa.config.json (file)."
+        },
+        "tupaHttp.deleteWithoutPrompt": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Skip confirmation dialogs when deleting items or clearing history."
+        },
+        "tupaHttp.requestLayout": {
+          "type": "string",
+          "enum": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal",
+          "scope": "resource",
+          "description": "Default split-pane orientation (horizontal = Left/Right, vertical = Top/Bottom)."
+        },
+        "tupaHttp.editorFontSize": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "scope": "resource",
+          "description": "Custom font size in px for Webview editors (0 inherits VS Code editor.fontSize)."
+        },
+        "tupaHttp.editorIndentSize": {
+          "type": "integer",
+          "enum": [
+            2,
+            4
+          ],
+          "default": 2,
+          "scope": "resource",
+          "description": "Spaces per indent level when formatting JSON/XML in UI editors."
+        },
+        "tupaHttp.editorVariableHighlight": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Highlight {{variable}} tokens inside request editors."
+        },
+        "tupaHttp.testValueColumnWidth": {
+          "type": "number",
+          "default": 30,
+          "minimum": 10,
+          "maximum": 50,
+          "scope": "resource",
+          "description": "Width percentage of the Expected Value column in declarative assertions table."
+        },
+        "tupaHttp.responseDisplayLimitMb": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            5,
+            10,
+            20,
+            30
+          ],
+          "default": 2,
+          "scope": "resource",
+          "description": "Maximum response size rendered inline before showing the large-response banner."
+        },
+        "tupaHttp.htmlReportResponseLimitKb": {
+          "type": "integer",
+          "enum": [
+            -1,
+            0,
+            100,
+            500,
+            1000,
+            2000,
+            5000
+          ],
+          "default": 100,
+          "scope": "resource",
+          "description": "Max response body KB embedded per request in exported HTML reports (0 = omit all, -1 = failed requests only)."
+        },
+        "tupaHttp.env.localOverridesActive": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Whether the Local environment takes precedence over the Active named environment."
+        },
+        "tupaHttp.sidebar.layout": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "compact"
+          ],
+          "default": "standard",
+          "scope": "resource",
+          "description": "compact hides timestamps/secondary descriptions in Sidebar views."
+        },
+        "tupaHttp.history.includeCollectionRuns": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Record requests executed from Collections in the History view."
+        },
+        "tupaHttp.history.maxEntries": {
+          "type": "integer",
+          "default": 200,
+          "minimum": 10,
+          "maximum": 1000,
+          "scope": "resource",
+          "description": "Maximum number of History entries retained locally."
+        },
+        "tupaHttp.storage.saveToWorkspace": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Store Collections and Environments inside .tupa-http/ in the active workspace for Git version control."
+        },
+        "tupaHttp.storage.workspaceRelativePath": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Optional subdirectory relative to workspace root where .tupa-http/ is created."
+        },
+        "tupaHttp.storage.customLocation": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Optional absolute path (supports $HOME/...) for centralized local/Git storage."
+        },
+        "tupaHttp.storage.multiRootWorkspaceName": {
+          "type": "string",
+          "default": "",
+          "scope": "window",
+          "description": "Name of the workspace folder hosting .tupa-http/ in multi-root workspaces."
+        },
+        "tupaHttp.storage.jsonFileIndentSize": {
+          "type": "integer",
+          "enum": [
+            2,
+            4
+          ],
+          "default": 2,
+          "scope": "resource",
+          "description": "JSON indentation spaces used when writing .tupa-http/ files."
+        },
+        "tupaHttp.storage.freezeModifiedTimestamps": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Avoid updating updatedAt timestamps on disk to reduce Git diff noise."
+        },
+        "tupaHttp.storage.encryptSecrets": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Encrypt secret environment variables at rest using AES-256-GCM backed by VS Code SecretStorage."
+        },
+        "tupaHttp.network.rejectUnauthorized": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Verify TLS/SSL certificates (false permits self-signed development certificates)."
+        },
+        "tupaHttp.network.excludeProxyHosts": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Comma-separated hostnames/wildcards excluded from VS Code proxy settings."
+        },
+        "tupaHttp.network.certificates": {
+          "type": "array",
+          "default": [],
+          "scope": "resource",
+          "description": "Per-host mTLS client certificates (PEM cert/key or PFX/PKCS12).",
+          "items": {
+            "type": "object",
+            "properties": {
+              "host": {
+                "type": "string",
+                "description": "Target hostname or wildcard pattern (e.g., api.example.com, *.internal.local:8443)."
+              },
+              "certPath": {
+                "type": "string",
+                "description": "Path to PEM client certificate file."
+              },
+              "keyPath": {
+                "type": "string",
+                "description": "Path to PEM private key file."
+              },
+              "caPath": {
+                "type": "string",
+                "description": "Optional path to custom CA bundle file."
+              },
+              "pfxPath": {
+                "type": "string",
+                "description": "Path to PFX/PKCS12 client certificate file."
+              },
+              "passphrase": {
+                "type": "string",
+                "description": "Optional passphrase for encrypted private key or PFX."
+              },
+              "enabled": {
+                "type": "boolean",
+                "default": true
+              }
+            },
+            "required": [
+              "host"
+            ]
+          }
+        },
+        "tupaHttp.logging.level": {
+          "type": "string",
+          "enum": [
+            "basic",
+            "verbose"
+          ],
+          "default": "basic",
+          "scope": "resource",
+          "description": "Output Channel verbosity."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.25.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

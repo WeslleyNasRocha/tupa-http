@@ -1,0 +1,33 @@
+# Source & tests (bundled into dist/)
+src/**
+test/**
+docs/**
+scripts/**
+
+# Build & TS config
+tsconfig*.json
+esbuild.config.ts
+vite.config.ts
+bun.lock
+*.tsbuildinfo
+**/*.map
+
+# Node modules (bundled by esbuild/vite)
+node_modules/**
+
+# CI, Git, & local tooling
+.git/**
+.github/**
+.gitignore
+.vscode/**
+.vscode-test/**
+.agents/**
+.grok/**
+.opencode/**
+opencode.json
+.tupa-http/**
+tupa-reports/**
+
+# Never package any VSIX or OS clutter
+*.vsix
+.DS_Store
