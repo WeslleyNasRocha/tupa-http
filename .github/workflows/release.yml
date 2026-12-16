@@ -7,8 +7,8 @@ on:
       - "v*.*.*"
   workflow_dispatch:
     inputs:
-      publish_marketplaces:
-        description: "Publish to VS Code Marketplace and Open VSX (if secrets are configured)"
+      publish_marketplace:
+        description: "Publish to VS Code Marketplace (OIDC Trusted Publishing)"
         type: boolean
         default: false
 
@@ -183,7 +183,7 @@ jobs:
           retention-days: 14
 
       - name: Publish to VS Code Marketplace
-        if: github.event_name != 'workflow_dispatch' || inputs.publish_marketplaces
+        if: github.event_name != 'workflow_dispatch' || inputs.publish_marketplace
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
         run: |
@@ -197,22 +197,4 @@ jobs:
               --oidc \
               --skip-duplicate \
               --packagePath "tupa-http-${{ steps.meta.outputs.version }}.vsix"
-          fi
-
-      - name: Publish to Open VSX Registry
-        if: github.event_name != 'workflow_dispatch' || inputs.publish_marketplaces
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
-          OVSX_TRUSTED_PUBLISHING: ${{ vars.OVSX_TRUSTED_PUBLISHING }}
-        run: |
-          if [[ -n "${OVSX_PAT}" ]]; then
-            npx --yes ovsx publish \
-              "tupa-http-${{ steps.meta.outputs.version }}.vsix" \
-              -p "${OVSX_PAT}"
-          elif [[ "${OVSX_TRUSTED_PUBLISHING}" == "true" ]]; then
-            npx --yes ovsx publish --trusted-publishing \
-              "tupa-http-${{ steps.meta.outputs.version }}.vsix"
-          else
-            echo "OVSX_PAT secret / OVSX_TRUSTED_PUBLISHING var not set; skipping Open VSX publish."
-            exit 0
           fi
