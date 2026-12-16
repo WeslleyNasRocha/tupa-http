@@ -16,6 +16,7 @@ bun.lock
 node_modules/**
 
 # CI, Git, & local tooling
+.changeset/**
 .git/**
 .github/**
 .gitignore

@@ -43,6 +43,8 @@
     "build": "bun run build:ext && bun run build:webview",
     "vscode:prepublish": "bun run build",
     "package:vsix": "npx --yes @vscode/vsce package --no-dependencies",
+    "changeset": "bunx changeset",
+    "version-packages": "bunx changeset version",
     "watch": "bun run esbuild.config.ts --watch",
     "typecheck": "bunx tsc -p tsconfig.extension.json --noEmit && bunx tsc -p tsconfig.webview.json --noEmit",
     "test": "bun test"
@@ -1022,6 +1024,8 @@
     }
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
     "@types/bun": "^1.2.0",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
