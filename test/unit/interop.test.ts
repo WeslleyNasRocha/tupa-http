@@ -604,6 +604,32 @@ describe("Postman importer and exporter (postman.ts)", () => {
 });
 
 describe("OpenAPI & Swagger importer, resync, and exporter (openapi.ts)", () => {
+  test("keeps templated server URLs ({{baseUrl}}) as a template instead of a self-referencing variable", () => {
+    const spec = `
+openapi: 3.0.3
+info: { title: T, version: "1" }
+servers:
+  - url: "{{baseUrl}}/v1"
+paths:
+  /pets:
+    get:
+      summary: list
+      responses: { "200": { description: ok } }
+`;
+    const res = importOpenApiSpec(spec);
+    expect(res.collection.settings.baseUrl).toBe("{{baseUrl}}/v1");
+    expect(res.collection.variables.find((v) => v.name === "baseUrl")).toBeUndefined();
+    expect(res.warnings.join(" ")).toContain("{{baseUrl}}");
+  });
+
+  test("warns when the spec has no server/host", () => {
+    const res = importOpenApiSpec(
+      `openapi: 3.0.3\ninfo: { title: T, version: "1" }\npaths:\n  /a:\n    get:\n      responses: { "200": { description: ok } }\n`,
+    );
+    expect(res.collection.settings.baseUrl).toBe("");
+    expect(res.warnings.join(" ")).toContain("No server");
+  });
+
   const sampleOpenApiYaml = `
 openapi: 3.0.3
 info:

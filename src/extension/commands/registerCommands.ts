@@ -881,6 +881,8 @@ export function registerAllCommands(
         );
       } else {
         void vscode.window.showInformationMessage(`Imported ${parts.join(", ")}.`);
+        const baseUrlWarning = warnings.find((w) => /base URL|Server URL/.test(w));
+        if (baseUrlWarning) void vscode.window.showWarningMessage(baseUrlWarning);
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -993,6 +995,8 @@ export function registerAllCommands(
       void vscode.window.showInformationMessage(
         `Imported "${collectionWithSync.name}" (${imported.folders.length} folders, ${imported.requests.length} requests) from URL.`,
       );
+      const baseUrlWarning = imported.warnings.find((w) => /base URL|Server URL/.test(w));
+      if (baseUrlWarning) void vscode.window.showWarningMessage(baseUrlWarning);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       deps.logger.error(`Import from URL failed: ${msg}`);

@@ -476,6 +476,16 @@ function extractBaseUrlAndVariables(
   };
 }
 
+/** Names of `{{var}}` placeholders referenced by a templated server URL (e.g. `{{baseUrl}}/v1`). */
+function extractTemplatePlaceholders(text: string): string[] {
+  const names: string[] = [];
+  for (const m of text.matchAll(/\{\{\s*([A-Za-z_][\w.-]*)\s*\}\}/g)) {
+    const name = m[1];
+    if (name && !names.includes(name)) names.push(name);
+  }
+  return names;
+}
+
 function extractParameterSampleValue(
   root: Record<string, unknown>,
   param: Record<string, unknown>,
@@ -672,13 +682,30 @@ export function importOpenApiSpec(
 
   const { baseUrlValue, serverVars } = extractBaseUrlAndVariables(rawSpec, isSwagger2);
   const variables: EnvironmentVariable[] = [];
-  if (baseUrlValue) {
+  // A server URL that already uses `{{placeholders}}` (e.g. `{{baseUrl}}/v1`) must stay a
+  // template: storing it as the value of `baseUrl` would make that variable reference itself.
+  const templatedPlaceholders = baseUrlValue ? extractTemplatePlaceholders(baseUrlValue) : [];
+  const isTemplatedBase = templatedPlaceholders.length > 0;
+  if (baseUrlValue && !isTemplatedBase) {
     variables.push(createEnvironmentVariable("baseUrl", baseUrlValue, true, false));
   }
   for (const sv of serverVars) {
-    if (sv.name !== "baseUrl") {
+    if (sv.name !== "baseUrl" || isTemplatedBase) {
       variables.push(sv);
     }
+  }
+  if (isTemplatedBase) {
+    // Do NOT create empty collection variables for the placeholders: collection scope outranks
+    // environments, so an empty `baseUrl` here would shadow the user's environment value.
+    warnings.push(
+      `Server URL "${baseUrlValue}" uses variables (${templatedPlaceholders
+        .map((n) => `{{${n}}}`)
+        .join(", ")}). Define them in the active/global environment (or collection variables).`,
+    );
+  } else if (!baseUrlValue) {
+    warnings.push(
+      "No server/host found in the spec: relative request paths have no base URL. Set a Base URL in the collection settings or add a {{baseUrl}} variable.",
+    );
   }
 
   const securitySchemes: Record<string, unknown> = isSwagger2
@@ -696,7 +723,7 @@ export function importOpenApiSpec(
 
   const collectionSettings = createDefaultInheritedSettings(collectionAuth);
   if (baseUrlValue) {
-    collectionSettings.baseUrl = "{{baseUrl}}";
+    collectionSettings.baseUrl = isTemplatedBase ? baseUrlValue : "{{baseUrl}}";
   }
 
   const collection: Collection = {
