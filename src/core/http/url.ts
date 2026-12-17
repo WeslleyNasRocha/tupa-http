@@ -26,14 +26,15 @@ export function applyBaseUrl(requestUrl: string, baseUrl?: string): string {
     return trimmedBase;
   }
 
-  // If requestUrl starts with `?` or `#`, attach directly without injecting `/`
-  if (trimmedReq.startsWith("?") || trimmedReq.startsWith("#")) {
-    return `${trimmedBase}${trimmedReq}`;
-  }
+  const base = splitUrlParts(trimmedBase);
+  const req = splitUrlParts(trimmedReq);
+  const normalizedBase = base.base.replace(/\/+$/, "");
+  const normalizedPath = req.base.replace(/^\/+/, "");
+  const path = normalizedPath ? `${normalizedBase}/${normalizedPath}` : normalizedBase || base.base;
 
-  const normalizedBase = trimmedBase.replace(/\/+$/, "");
-  const normalizedPath = trimmedReq.replace(/^\/+/, "");
-  return `${normalizedBase}/${normalizedPath}`;
+  const queries = [base.query, req.query].filter((q): q is string => q !== null && q !== "");
+  const query = queries.length > 0 ? `?${queries.join("&")}` : "";
+  return `${path}${query}${req.hash || base.hash}`;
 }
 
 /**

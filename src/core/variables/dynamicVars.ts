@@ -127,9 +127,16 @@ function randomAlphanumeric(length: number): string {
   return out;
 }
 
+const CRYPTO_RANDOM_SPAN = 2 ** 48 - 1;
+
 function randomIntInclusive(min: number, max: number): number {
   const low = Math.ceil(Math.min(min, max));
   const high = Math.floor(Math.max(min, max));
+  if (!Number.isFinite(low) || !Number.isFinite(high)) return 0;
+  // crypto.randomInt throws when the span exceeds 2**48 - 1.
+  if (high - low > CRYPTO_RANDOM_SPAN) {
+    return low + Math.floor(Math.random() * (high - low + 1));
+  }
   return crypto.randomInt(low, high + 1);
 }
 

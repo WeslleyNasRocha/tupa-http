@@ -32,6 +32,12 @@ describe("URL handling, Path Params & Query Params", () => {
     expect(applyBaseUrl("?page=2", "https://api.example.com/items")).toBe(
       "https://api.example.com/items?page=2",
     );
+    expect(applyBaseUrl("/users", "https://api.example.com?key=1")).toBe(
+      "https://api.example.com/users?key=1",
+    );
+    expect(applyBaseUrl("/users?page=2", "https://api.example.com/v1?key=1#top")).toBe(
+      "https://api.example.com/v1/users?key=1&page=2#top",
+    );
   });
 
   test("extracts :pathParams excluding ports, schemes, query strings, and {{vars}}", () => {

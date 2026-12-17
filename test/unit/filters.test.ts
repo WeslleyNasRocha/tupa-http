@@ -40,6 +40,7 @@ describe("Extended Dynamic Variables & Value Pipe Filters", () => {
         "hello-world",
       );
       expect(interpolateString("{{raw | trim | btoa | atob}}", vars).value).toBe("Hello World");
+      expect(interpolateString("{{'a$&b' | format 'x=%s'}}", vars).value).toBe("x=a$&b");
       expect(interpolateString("{{'a+b&c' | urlEncode | urlDecode}}", vars).value).toBe("a+b&c");
 
       const sha = interpolateString("{{'hello' | hash 'sha256'}}", vars).value;

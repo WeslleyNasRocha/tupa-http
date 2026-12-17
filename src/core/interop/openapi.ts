@@ -1057,9 +1057,13 @@ export function mergeOpenApiResync(
   ];
 
   const sourceUrl = options.sourceUrl ?? existing.collection.sourceSync?.url ?? incoming.collection.sourceSync?.url;
+  const incomingBase = incoming.collection.settings.baseUrl?.trim();
 
   const mergedCollection: Collection = {
     ...existing.collection,
+    settings: incomingBase
+      ? { ...existing.collection.settings, baseUrl: incoming.collection.settings.baseUrl }
+      : existing.collection.settings,
     docs: incoming.collection.docs ?? existing.collection.docs,
     variables: mergedVariables,
     ...(sourceUrl

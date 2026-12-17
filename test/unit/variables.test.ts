@@ -144,6 +144,7 @@ describe("Variables resolution, interpolation & dynamic vars", () => {
     const randInt = Number(interpolateString("{{$randomInt 10 20}}", map, ctx).value);
     expect(randInt).toBeGreaterThanOrEqual(10);
     expect(randInt).toBeLessThanOrEqual(20);
+    expect(() => interpolateString("{{$randomInt 0 999999999999999}}", map, ctx)).not.toThrow();
 
     const randStr = interpolateString("{{$randomString 24}}", map, ctx).value;
     expect(randStr).toMatch(/^[A-Za-z0-9]{24}$/);

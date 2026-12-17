@@ -227,9 +227,8 @@ function applySingleFilter(current: unknown, call: ParsedFilterCall, ctx: Filter
     }
     case "format": {
       const template = args[0] ?? "%s";
-      return template.includes("%s")
-        ? template.replace(/%s/g, str)
-        : template.replace(/\{0\}/g, str);
+      const token = template.includes("%s") ? "%s" : "{0}";
+      return template.split(token).join(str);
     }
 
     // ---- Encoding & Crypto ----

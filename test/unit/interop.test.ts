@@ -870,6 +870,7 @@ paths:
       },
     };
 
+    initial.collection.settings.baseUrl = "https://old.example";
     const incoming = importOpenApiSpec(updatedSpec);
     const merged = mergeOpenApiResync(
       {
@@ -884,6 +885,7 @@ paths:
     expect(merged.updated).toContain("GET /books/:bookId");
     expect(merged.removed).toContain("POST /books/:bookId");
     expect(merged.folders.map((f) => f.name)).toContain("Admin");
+    expect(merged.collection.settings.baseUrl).toBe("{{baseUrl}}");
 
     const mergedGet = merged.requests.find((r) => r.method === "GET" && r.url === "/books/:bookId")!;
     expect(mergedGet.id).toBe(getBook.id);
@@ -1206,6 +1208,11 @@ ESCAPED="cost is \\$10 and \\\${HOST}"
     expect(vars.LITERAL).toBe("keep ${HOST} literal\nline two");
     expect(vars.DOUBLE_MULTI).toBe("hello\nworld\nwith api.example.com");
     expect(vars.ESCAPED).toBe("cost is $10 and ${HOST}");
+
+    const hyphen = parseDotEnv("API-KEY=secret\nURL=${API-KEY}\nSELF=${SELF:-http://localhost}");
+    expect(hyphen["API-KEY"]).toBe("secret");
+    expect(hyphen.URL).toBe("secret");
+    expect(hyphen.SELF).toBe("http://localhost");
 
     // Forward reference + POSIX `:-` vs `-` distinction for empty string
     const posix = parseDotEnv("FWD=${TARGET}\nTARGET=resolved\nEMPTY=\nA=${EMPTY:-fb}\nB=${EMPTY-fb}");

@@ -364,33 +364,67 @@ function resolveBraceExpression(
   warnings: string[],
   externalEnv?: Record<string, string | undefined>,
 ): string {
-  // Check for `VAR:-default` or `VAR-default`
-  const colonDashIdx = expr.indexOf(":-");
-  const dashIdx = expr.indexOf("-");
-
-  let varName = expr;
-  let fallback: string | undefined;
-  let useFallbackOnEmpty = false;
-
-  if (colonDashIdx !== -1 && (dashIdx === -1 || colonDashIdx <= dashIdx)) {
-    varName = expr.slice(0, colonDashIdx);
-    fallback = expr.slice(colonDashIdx + 2);
-    useFallbackOnEmpty = true;
-  } else if (dashIdx !== -1) {
-    varName = expr.slice(0, dashIdx);
-    fallback = expr.slice(dashIdx + 1);
-    useFallbackOnEmpty = false;
+  // A defined hyphenated name (`API-KEY`) wins over `-` fallback syntax.
+  const defined =
+    KEY_PATTERN.test(expr) &&
+    (rawMap.has(expr) || (externalEnv !== undefined && externalEnv[expr] !== undefined));
+  if (defined) {
+    return resolveVariableRef(
+      expr,
+      originalToken,
+      undefined,
+      false,
+      rawMap,
+      resolvedCache,
+      visiting,
+      depth,
+      warnings,
+      externalEnv,
+    );
   }
 
-  if (!KEY_PATTERN.test(varName)) {
+  // `:-` before bare `-`, and the name before the operator may itself contain `-`.
+  const colonDashIdx = expr.indexOf(":-");
+  if (colonDashIdx !== -1 && KEY_PATTERN.test(expr.slice(0, colonDashIdx))) {
+    return resolveVariableRef(
+      expr.slice(0, colonDashIdx),
+      originalToken,
+      expr.slice(colonDashIdx + 2),
+      true,
+      rawMap,
+      resolvedCache,
+      visiting,
+      depth,
+      warnings,
+      externalEnv,
+    );
+  }
+
+  const dashIdx = expr.indexOf("-");
+  if (dashIdx > 0 && KEY_PATTERN.test(expr.slice(0, dashIdx))) {
+    return resolveVariableRef(
+      expr.slice(0, dashIdx),
+      originalToken,
+      expr.slice(dashIdx + 1),
+      false,
+      rawMap,
+      resolvedCache,
+      visiting,
+      depth,
+      warnings,
+      externalEnv,
+    );
+  }
+
+  if (!KEY_PATTERN.test(expr)) {
     return originalToken;
   }
 
   return resolveVariableRef(
-    varName,
+    expr,
     originalToken,
-    fallback,
-    useFallbackOnEmpty,
+    undefined,
+    false,
     rawMap,
     resolvedCache,
     visiting,
@@ -413,6 +447,18 @@ function resolveVariableRef(
   externalEnv?: Record<string, string | undefined>,
 ): string {
   if (visiting.has(varName)) {
+    // `${VAR:-default}` while VAR is still being defined is a default, not a cycle.
+    if (fallback !== undefined) {
+      return expandTemplateString(
+        fallback,
+        rawMap,
+        resolvedCache,
+        visiting,
+        depth + 1,
+        warnings,
+        externalEnv,
+      );
+    }
     warnings.push(`Circular variable reference detected involving "${varName}"`);
     return originalToken;
   }
