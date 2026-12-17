@@ -10,7 +10,7 @@ export type CollectionTreeNode =
 
 const DND_MIME = "application/vnd.code.tree.tupa-http.collections";
 
-interface DragPayload {
+export interface DragPayload {
   kind: "folder" | "request";
   id: EntityId;
 }
@@ -28,6 +28,7 @@ export class CollectionsTreeProvider
   readonly onDidChangeTreeData = this.emitter.event;
 
   private filterQuery = "";
+  private sidebarRefresh: (() => void) | null = null;
   private readonly repo: ExtensionStorageRepository;
   private readonly extensionUri: vscode.Uri;
   private readonly onDidMutate?: () => void;
@@ -51,8 +52,13 @@ export class CollectionsTreeProvider
     this.refresh();
   }
 
+  bindSidebar(refresh: () => void): void {
+    this.sidebarRefresh = refresh;
+  }
+
   refresh(node?: CollectionTreeNode): void {
     this.emitter.fire(node);
+    this.sidebarRefresh?.();
   }
 
   getTreeItem(element: CollectionTreeNode): vscode.TreeItem {
@@ -209,7 +215,17 @@ export class CollectionsTreeProvider
     } catch {
       return;
     }
+    await this.applyMoves(payloads, target);
+  }
 
+  async relocate(item: DragPayload, target: CollectionTreeNode): Promise<void> {
+    await this.applyMoves([item], target);
+  }
+
+  private async applyMoves(
+    payloads: DragPayload[],
+    target: CollectionTreeNode,
+  ): Promise<void> {
     let targetCollectionId: EntityId;
     let targetFolderId: EntityId | null;
     let targetSortOrder: number | undefined;

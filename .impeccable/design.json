@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T23:30:00.000Z",
+  "title": "Design System: Tupã HTTP",
+  "extensions": {
+    "colorMeta": {
+      "canvas": { "role": "neutral", "displayName": "Canvas", "canonical": "var(--vscode-editor-background, #1e1e1e)" },
+      "surface": { "role": "neutral", "displayName": "Surface", "canonical": "var(--vscode-sideBar-background, #252526)" },
+      "tabs": { "role": "neutral", "displayName": "Tabs", "canonical": "var(--vscode-editorGroupHeader-tabsBackground, #252526)" },
+      "elevated": { "role": "neutral", "displayName": "Elevated", "canonical": "var(--vscode-editorWidget-background, #2d2d30)" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "var(--vscode-editor-foreground, #cccccc)" },
+      "muted": { "role": "neutral", "displayName": "Muted", "canonical": "var(--vscode-descriptionForeground, #8b949e)" },
+      "border": { "role": "neutral", "displayName": "Border", "canonical": "var(--vscode-panel-border, rgba(128, 128, 128, 0.3))" },
+      "widget-border": { "role": "neutral", "displayName": "Widget border", "canonical": "var(--vscode-widget-border, rgba(128, 128, 128, 0.35))" },
+      "input-bg": { "role": "neutral", "displayName": "Input", "canonical": "var(--vscode-input-background, #3c3c3c)" },
+      "input-border": { "role": "neutral", "displayName": "Input border", "canonical": "var(--vscode-input-border, rgba(128, 128, 128, 0.35))" },
+      "input-ink": { "role": "neutral", "displayName": "Input ink", "canonical": "var(--vscode-input-foreground, #cccccc)" },
+      "placeholder": { "role": "neutral", "displayName": "Placeholder", "canonical": "var(--vscode-input-placeholderForeground, #888888)" },
+      "focus": { "role": "primary", "displayName": "Focus", "canonical": "var(--vscode-focusBorder, #007fd4)" },
+      "action": { "role": "primary", "displayName": "Action", "canonical": "var(--vscode-button-background, #0e639c)" },
+      "action-hover": { "role": "primary", "displayName": "Action hover", "canonical": "var(--vscode-button-hoverBackground, #1177bb)" },
+      "action-ink": { "role": "primary", "displayName": "Action ink", "canonical": "var(--vscode-button-foreground, #ffffff)" },
+      "action-secondary": { "role": "secondary", "displayName": "Secondary action", "canonical": "var(--vscode-button-secondaryBackground, #3a3d41)" },
+      "action-secondary-hover": { "role": "secondary", "displayName": "Secondary hover", "canonical": "var(--vscode-button-secondaryHoverBackground, #45494e)" },
+      "action-secondary-ink": { "role": "secondary", "displayName": "Secondary ink", "canonical": "var(--vscode-button-secondaryForeground, #ffffff)" },
+      "hover": { "role": "neutral", "displayName": "Hover", "canonical": "var(--vscode-list-hoverBackground, rgba(128, 128, 128, 0.14))" },
+      "selection": { "role": "neutral", "displayName": "Selection", "canonical": "var(--vscode-list-activeSelectionBackground, rgba(0, 127, 212, 0.25))" },
+      "badge": { "role": "neutral", "displayName": "Badge", "canonical": "var(--vscode-badge-background, #4d4d4d)" },
+      "badge-ink": { "role": "neutral", "displayName": "Badge ink", "canonical": "var(--vscode-badge-foreground, #ffffff)" },
+      "pass": { "role": "tertiary", "displayName": "Pass", "canonical": "var(--vscode-testing-iconPassed, var(--vscode-charts-green, #3fb950))" },
+      "fail": { "role": "tertiary", "displayName": "Fail", "canonical": "var(--vscode-testing-iconFailed, var(--vscode-editorError-foreground, #f85149))" },
+      "caution": { "role": "tertiary", "displayName": "Caution", "canonical": "var(--vscode-editorWarning-foreground, var(--vscode-charts-orange, #d29922))" },
+      "info": { "role": "tertiary", "displayName": "Info", "canonical": "var(--vscode-charts-blue, var(--vscode-textLink-foreground, #58a6ff))" },
+      "link": { "role": "tertiary", "displayName": "Link", "canonical": "var(--vscode-textLink-foreground, #3794ff)" }
+    },
+    "typographyMeta": {
+      "body": { "displayName": "Body", "purpose": "Page text. 13px on the VS Code UI font." },
+      "title": { "displayName": "Title", "purpose": "Buttons and tabs. 12px, weight 600. Not a display size." },
+      "label": { "displayName": "Label", "purpose": "11px chrome labels. Scope badges drop to 10px uppercase." },
+      "code": { "displayName": "Code", "purpose": "Anything the user might copy or interpolate." }
+    },
+    "shadows": [
+      { "name": "menu", "value": "0 6px 20px rgba(0, 0, 0, 0.35)", "purpose": "Autocomplete only." },
+      { "name": "preview", "value": "0 4px 14px rgba(0, 0, 0, 0.35)", "purpose": "Variable hover popover only." }
+    ],
+    "motion": [
+      { "name": "splitter", "value": "background 0.12s ease", "purpose": "Splitter hover and drag. No other motion tokens." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled action. Send, Save.",
+      "html": "<button class=\"ds-btn-primary\">Send</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 12px; border: 1px solid transparent; border-radius: 3px; background: var(--tupa-btn-bg, #0e639c); color: var(--tupa-btn-fg, #ffffff); font-weight: 600; font-size: 12px; cursor: pointer; } .ds-btn-primary:hover { background: var(--tupa-btn-hover, #1177bb); } .ds-btn-primary:focus-visible { outline: 1px solid var(--tupa-focus, #007fd4); outline-offset: -1px; } .ds-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Bordered action that must not compete with Primary.",
+      "html": "<button class=\"ds-btn-secondary\">Save</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px solid var(--tupa-border, rgba(128, 128, 128, 0.3)); border-radius: 3px; background: var(--tupa-btn-sec-bg, #3a3d41); color: var(--tupa-btn-sec-fg, #ffffff); font-weight: 600; font-size: 12px; cursor: pointer; } .ds-btn-secondary:hover { background: var(--tupa-btn-sec-hover, #45494e); } .ds-btn-secondary:focus-visible { outline: 1px solid var(--tupa-focus, #007fd4); outline-offset: -1px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet action. 26px, no fill until hover.",
+      "html": "<button class=\"ds-btn-ghost\">Cancel</button>",
+      "css": ".ds-btn-ghost { height: 26px; padding: 0 8px; border: 1px solid transparent; border-radius: 3px; background: transparent; color: var(--tupa-fg, #cccccc); font-size: 12px; font-weight: 600; cursor: pointer; } .ds-btn-ghost:hover { background: var(--tupa-hover-bg, rgba(128, 128, 128, 0.14)); } .ds-btn-ghost:focus-visible { outline: 1px solid var(--tupa-focus, #007fd4); outline-offset: -1px; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Mono value field. Focus changes the border, not the fill.",
+      "html": "<input class=\"ds-input\" value=\"{{baseUrl}}/users\" />",
+      "css": ".ds-input { height: 30px; width: 240px; padding: 0 8px; border: 1px solid var(--tupa-input-border, rgba(128, 128, 128, 0.35)); border-radius: 3px; background: var(--tupa-input-bg, #3c3c3c); color: var(--tupa-input-fg, #cccccc); font-family: var(--tupa-font-code, ui-monospace, monospace); font-size: 13px; } .ds-input:focus { outline: none; border-color: var(--tupa-focus, #007fd4); }"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "32px strip. Active is an underline, not a filled pill.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\">Params</button><button class=\"ds-tab ds-tab-active\">Headers</button></div>",
+      "css": ".ds-tabs { display: flex; gap: 2px; padding: 0 8px; background: var(--tupa-tabs-bg, #252526); border-bottom: 1px solid var(--tupa-border, rgba(128, 128, 128, 0.3)); } .ds-tab { height: 32px; padding: 0 10px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--tupa-muted, #8b949e); font-size: 12px; font-weight: 500; cursor: pointer; } .ds-tab:hover { color: var(--tupa-fg, #cccccc); } .ds-tab-active { color: var(--tupa-fg, #cccccc); border-bottom-color: var(--tupa-focus, #007fd4); font-weight: 600; } .ds-tab:focus-visible { outline: 1px solid var(--tupa-focus, #007fd4); outline-offset: -1px; }"
+    },
+    {
+      "name": "Scope Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "10px uppercase scope label.",
+      "html": "<span class=\"ds-badge\">Active</span>",
+      "css": ".ds-badge { display: inline-block; font-size: 10px; padding: 1px 5px; border-radius: 3px; background: var(--tupa-badge-bg, #4d4d4d); color: var(--tupa-badge-fg, #ffffff); text-transform: uppercase; }"
+    },
+    {
+      "name": "Banner",
+      "kind": "card",
+      "refersTo": "banner",
+      "description": "Flat notice. Warning and error change the border only.",
+      "html": "<div class=\"ds-banner\">Linked .env file</div>",
+      "css": ".ds-banner { display: flex; align-items: center; padding: 8px 10px; border: 1px solid var(--tupa-border, rgba(128, 128, 128, 0.3)); border-radius: 4px; background: var(--tupa-elevated, #2d2d30); color: var(--tupa-fg, #cccccc); font-size: 12px; } .ds-banner:focus-within { outline: 1px solid var(--tupa-focus, #007fd4); outline-offset: -1px; }"
+    },
+    {
+      "name": "Environment Pill",
+      "kind": "custom",
+      "refersTo": "button-secondary",
+      "description": "Signature chrome control. Bordered, 11px, not a badge.",
+      "html": "<button class=\"ds-env\">Local</button>",
+      "css": ".ds-env { display: inline-flex; align-items: center; height: 30px; padding: 0 9px; border: 1px solid var(--tupa-border, rgba(128, 128, 128, 0.3)); border-radius: 3px; background: var(--tupa-elevated, #2d2d30); color: var(--tupa-fg, #cccccc); font-size: 11px; cursor: pointer; } .ds-env:hover { background: var(--tupa-hover-bg, rgba(128, 128, 128, 0.14)); } .ds-env:focus-visible { outline: 1px solid var(--tupa-focus, #007fd4); outline-offset: -1px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lab Notebook",
+    "overview": "The panel is a lab notebook kept inside the editor, not a product window beside it. The page is dense and annotated. Method, URL, variables, and status are the notes. The voice is a workbench notebook: calm, technical, no marketing.\n\nThe notebook does not bring its own paper. Color, type, and focus come from the active VS Code theme through `--tupa-*` aliases of `--vscode-*`. The dark values in `src/webview/styles/theme.css` are fallbacks for a missing theme variable. They are not a brand palette.\n\nResting surfaces are flat. A shadow appears only when a menu or a value preview floats. Controls are marked by weight, a 1px border, and status color, not by lift. \"Tactile and marked\" is the confirmed intent. It is not a second chrome, and it is not in the CSS as extra weight or shadow. Do not invent that.",
+    "keyCharacteristics": [
+      "Inherits the user's VS Code theme",
+      "Mono for values, the editor UI font for chrome",
+      "3px controls, 13px body, 12px actions",
+      "Flat at rest; shadow only on floats",
+      "Status, focus, and selection are the marks"
+    ],
+    "rules": [
+      { "name": "The Theme Wins Rule", "body": "A new screen uses an existing `--tupa-*` alias or adds one that points at a `--vscode-*` token. It does not hardcode a brand color over the theme.", "section": "colors" },
+      { "name": "The Value Is Mono Rule", "body": "If the user might copy it or interpolate it, set it in `typography.code`. Chrome labels stay in the UI font.", "section": "typography" },
+      { "name": "The Flat Rest Rule", "body": "Buttons, tables, banners, and the top bar cast no shadow. If it is not a float, it does not lift.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do route every color through a `--tupa-*` alias of a `--vscode-*` token.",
+      "Do set copyable values in the editor mono face.",
+      "Do mark pass, fail, caution, focus, and selection with the status tokens already defined.",
+      "Do keep resting surfaces flat and controls at 3px / 30px unless the control is the 26px ghost or the 24px small button.",
+      "Do keep high-contrast borders on `--vscode-contrastBorder`."
+    ],
+    "donts": [
+      "Don't hardcode a brand palette over the active theme. The dark fallbacks are not the brand.",
+      "Don't restyle the webview into a standalone client with its own window chrome.",
+      "Don't put a drop shadow on a button, table, banner, or top bar.",
+      "Don't invent a display type size, a new radius, or a thunder / lightning motif from the product name.",
+      "Don't treat \"tactile and marked\" as permission to add weight, lift, or a second accent. Mark with the tokens that already exist."
+    ]
+  }
+}

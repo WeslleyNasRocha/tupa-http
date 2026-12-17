@@ -10,6 +10,7 @@ import { WebviewPanelManager } from "./panels/panelManager";
 import { SettingsManager, stripExtendedSettings } from "./settings";
 import { EnvironmentStatusBar } from "./statusBar";
 import { ExtensionStorageRepository } from "./storageAdapter";
+import { CollectionsSidebarProvider } from "./views/collectionsSidebar";
 import { CollectionsTreeProvider } from "./views/collectionsTree";
 import { EnvironmentsTreeProvider } from "./views/environmentsTree";
 import { HistoryTreeProvider } from "./views/historyTree";
@@ -62,6 +63,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       onEnvironmentsChanged: () => {
         environmentsTree.refresh();
         statusBar.refresh();
+        collectionsTree.refresh();
       },
       onHistoryChanged: () => historyTree.refresh(),
       onChangeEnvironmentRequested: async () => {
@@ -142,11 +144,13 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   depsRef.current = deps;
 
   // Register TreeViews
-  const collectionsView = vscode.window.createTreeView("tupa-http.collections", {
-    treeDataProvider: collectionsTree,
-    dragAndDropController: collectionsTree,
-    showCollapseAll: true,
-  });
+  const collectionsSidebar = new CollectionsSidebarProvider(repo, collectionsTree);
+  collectionsTree.bindSidebar(() => collectionsSidebar.refresh());
+  const collectionsView = vscode.window.registerWebviewViewProvider(
+    "tupa-http.collections",
+    collectionsSidebar,
+    { webviewOptions: { retainContextWhenHidden: true } },
+  );
 
   const environmentsView = vscode.window.createTreeView("tupa-http.environments", {
     treeDataProvider: environmentsTree,
