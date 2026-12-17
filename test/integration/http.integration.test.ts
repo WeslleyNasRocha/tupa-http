@@ -5,6 +5,7 @@ import * as os from "node:os";
 import * as path from "node:path";
 import * as zlib from "node:zlib";
 import { executeHttpRequest } from "../../src/core/http";
+import { importOpenApiSpec } from "../../src/core/interop";
 import { DEFAULT_SETTINGS, SCHEMA_VERSION } from "../../src/shared/constants";
 import {
   createDefaultInheritedSettings,
@@ -13,6 +14,7 @@ import {
   createKeyValueItem,
   createMultipartField,
   type Collection,
+  type Environment,
   type Folder,
 } from "../../src/shared/models";
 
@@ -332,6 +334,43 @@ describe("HTTP Client Integration Tests (Real Local Server)", () => {
     });
     expect(cancelRes.result.error?.canceled).toBe(true);
     expect(cancelRes.result.error?.code).toBe("ABORT_ERR");
+  });
+
+  test("resolves templated OpenAPI baseUrl from the active environment when executing", async () => {
+    const imported = importOpenApiSpec(`
+openapi: 3.0.3
+info: { title: Env Base URL, version: "1" }
+servers:
+  - url: "{{baseUrl}}"
+paths:
+  /echo:
+    get:
+      summary: echo
+      responses: { "200": { description: ok } }
+`);
+    const collection = imported.collection;
+    expect(collection.settings.baseUrl).toBe("{{baseUrl}}");
+    expect(collection.variables.find((v) => v.name === "baseUrl")).toBeUndefined();
+
+    const activeEnv: Environment = {
+      schemaVersion: SCHEMA_VERSION,
+      id: "env-base-url",
+      name: "Local",
+      kind: "named",
+      sortOrder: 10,
+      variables: [createEnvironmentVariable("baseUrl", baseUrl, true, false)],
+      createdAt: new Date().toISOString(),
+    };
+    const request = imported.requests[0]!;
+    const out = await executeHttpRequest({
+      request,
+      collection,
+      activeEnv,
+      settings: DEFAULT_SETTINGS,
+    });
+    expect(out.result.error).toBeUndefined();
+    expect(out.result.resolvedUrl).toBe(`${baseUrl}/echo`);
+    expect(out.result.response?.status).toBe(200);
   });
 
   test("sends Basic (empty password), Bearer (custom prefix), API Key (header & query) + Collection inheritance", async () => {

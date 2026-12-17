@@ -3,6 +3,12 @@
 All notable changes to **Tupã HTTP (`tupa-http`)** are documented in this file.
 Versioning and release notes are managed automatically with [Changesets](https://github.com/changesets/changesets).
 
+## 0.1.1
+
+### Patch Changes
+
+- [`1be8efd`](https://github.com/WeslleyNasRocha/tupa-http/commit/1be8efdf883328fdbe96c0609bf1b8b7d343ba95) Thanks [@WeslleyNasRocha](https://github.com/WeslleyNasRocha)! - Fix OpenAPI import when the server URL uses `{{baseUrl}}`-style variables: the template is now kept as the collection Base URL (resolved from your environment) instead of creating a self-referencing `baseUrl` variable. The import now also warns when the spec has no server/host.
+
 ## 0.1.0
 
 ### Minor Changes
